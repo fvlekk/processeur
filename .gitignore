@@ -1,0 +1,15 @@
+# Zone.Identifier (Windows/WSL metadata)
+*:Zone.Identifier
+*.Zone.Identifier
+
+# Digital simulator generated files
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
+*~
