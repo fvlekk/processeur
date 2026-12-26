@@ -2,7 +2,7 @@
 
 Implémentation d'un processeur **RISC-V 32 bits** conçu avec le simulateur de circuits logiques [Digital](https://github.com/hneemann/Digital). Le projet couvre le chemin de données complet, l'unité arithmétique et logique (UAL), le banc de registres, et une unité de contrôle à machine d'états finis.
 
----
+![Schéma du processeur, exporté depuis Digital](docs/rv32.svg)
 
 ## Aperçu
 
@@ -18,7 +18,9 @@ Le processeur implémente un sous-ensemble de l'ISA **RV32I** :
 
 ---
 
-## Structure du pipeline (5 étages)
+## Étapes d'une instruction
+
+Le processeur est multicycle : l'unité de contrôle enchaîne ces étapes pour une instruction avant de passer à la suivante.
 
 ```
 ┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
@@ -166,40 +168,6 @@ Ou double-cliquer sur `Digital.jar` si Java est installé.
 Active les entrées de contrôle manuellement pour tester chaque micro-opération indépendamment :
 - Cocher/décocher `W.PC`, `W.RI`, `GATE.PC`, etc.
 - Utile pour déboguer le chemin de données
-
----
-
-## Déploiement
-
-Ce projet est un projet de simulation pure — aucun binaire à compiler, aucun serveur requis.
-
-### Utilisation locale
-
-```bash
-git clone https://github.com/fvlekk/processeur.git
-cd processeur
-# Lancer Digital et ouvrir rv32.dig
-java -jar /chemin/vers/Digital.jar
-```
-
-### Via Docker (Java inclus)
-
-```dockerfile
-FROM openjdk:17
-WORKDIR /app
-COPY . .
-# Digital.jar doit être présent dans le dossier
-CMD ["java", "-jar", "Digital.jar", "rv32.dig"]
-```
-
-### Compatibilité
-
-| Environnement | Compatible |
-|---------------|------------|
-| Windows | Oui |
-| Linux | Oui |
-| macOS | Oui |
-| WSL2 | Oui (avec serveur X ou WSLg) |
 
 ---
 
